@@ -20,6 +20,13 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
+// Convention-based routing
+// app.MapControllerRoute(
+//     name: "byRelease",
+//     pattern: "Movie/released/{year}/{month}",
+//     defaults: new { controller = "Movie", action = "ByRelease" });
+
+
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
