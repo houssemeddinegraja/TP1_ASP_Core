@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using TP1_ASP_Core.Models;
+using TP1_ASP_Core.ViewModels;
 
 namespace TP1_ASP_Core.Controllers
 {
@@ -70,6 +71,25 @@ namespace TP1_ASP_Core.Controllers
                 return Content($"Films sortis en {year}");
             }
             return Content($"Films sortis en {month}/{year}");
+        }
+    
+
+        private static readonly List<Customer> customers = new()
+        {
+            new Customer { Id = 1, Name = "Customer 1" },
+            new Customer { Id = 2, Name = "Customer 2" },
+            new Customer { Id = 3, Name = "Customer 3" },
+        };
+
+        [Route("Customers")]
+        public IActionResult Customers()
+        {
+            var viewModel = new MovieCustomerViewModel
+            {
+                Movie = new Movie { Id = 1, Name = "Movie 1" },
+                Customers = customers
+            };
+            return View(viewModel);
         }
     }
 }
