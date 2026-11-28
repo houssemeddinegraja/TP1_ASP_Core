@@ -25,5 +25,11 @@ namespace TP1_ASP_Core.Controllers
         {
             return Content("Test Id" + id);
         }
+
+        [Route("Movie/released/{year}/{month}")]
+        public IActionResult ByRelease(int month, int year)
+        {
+            return Content($"Movies released in {month}/{year}");
+        }
     }
 }
