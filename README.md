@@ -33,3 +33,11 @@ Il n'est pas nécessaire d'ajouter `app.MapControllers()` : `app.MapControllerRo
 - Les routes sont **dispersées** dans tous les contrôleurs au lieu d'être centralisées.
 - C'est plus **verbeux** : chaque action doit avoir son attribut.
 - Pour une application MVC classique avec vues, une règle conventionnelle unique suffit souvent.
+
+### 5.
+
+Voir `Models/Customer.cs`, `ViewModels/MovieCustomerViewModel.cs`, l'action `Customers` dans `MovieController.cs` et la vue `Views/Movie/Customers.cshtml` (URL : `/Movie/Customers`).
+
+On ne peut pas utiliser `@model Movie` et `@model List<Customer>` dans la même vue, car une vue est **fortement typée** sur un **seul** modèle : elle n'accepte qu'une seule directive `@model`. De plus, le contrôleur ne transmet qu'**un seul objet** à la vue avec `return View(...)`.
+
+Le **ViewModel** résout ce problème en regroupant dans **un seul objet** toutes les données dont la vue a besoin (ici le film et la liste de ses clients). La vue reçoit ainsi un modèle unique, et on évite de modifier les modèles du domaine (par exemple ajouter une liste de clients dans `Movie`) uniquement pour les besoins de l'affichage.
