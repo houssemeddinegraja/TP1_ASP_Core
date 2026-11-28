@@ -91,5 +91,43 @@ namespace TP1_ASP_Core.Controllers
             };
             return View(viewModel);
         }
+
+        [Route("CustomerDetails/{id:int}")]
+        public IActionResult CustomerDetails(int id)
+        {
+            var customer = customers.FirstOrDefault(c => c.Id == id);
+
+            if (customer == null)
+            {
+                return Content("Client introuvable");
+            }
+            return Content($"Client : {customer.Name}");
+        }
+
+        private static readonly List<Movie> allMovies = new()
+        {
+            new Movie { Id = 1, Name = "Inception", ImageUrl = "/images/inception.jpg" },
+            new Movie { Id = 2, Name = "The Matrix", ImageUrl = "/images/matrix.jpg" },
+            new Movie { Id = 3, Name = "Interstellar", ImageUrl = "/images/interstellar.jpg" },
+            new Movie { Id = 4, Name = "Blade Runner 2049", ImageUrl = "/images/bladerunner.jpg" },
+        };
+
+        [Route("List")]
+        public IActionResult List()
+        {
+            return View(allMovies);
+        }
+
+        [Route("Details/{id:int}")]
+        public IActionResult Details(int id)
+        {
+            var movie = allMovies.FirstOrDefault(m => m.Id == id);
+
+            if (movie == null)
+            {
+                return NotFound();
+            }
+            return View(movie);
+        }
     }
 }
